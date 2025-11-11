@@ -5,8 +5,9 @@ const chalk = require('chalk');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 5000;
 
+app.set('trust proxy', 1);
 app.set("json spaces", 2);
 
 app.use(express.json());
@@ -128,7 +129,7 @@ app.get('/api/info', limiter, (req, res) => {
 });
 
 app.get('/docs', limiter, (req, res) => {
-  res.sendFile(path.join(__dirname, 'web', 'docs.html'));
+  res.sendFile(path.join(__dirname, 'web', 'dash.html'));
 });
 
 app.use((req, res) => {
@@ -139,7 +140,7 @@ app.use((err, req, res, next) => {
   res.status(500).sendFile(path.join(__dirname, 'web', '500.html'));
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(chalk.bgHex('#90EE90').hex('#333').bold(`Server is running on port ${PORT}`));
 });
 
