@@ -19,12 +19,13 @@ async function onStart({ req, res }) {
     });
   }
   
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  // Support both OPENROUTER_API_KEY and OPENROUTE_API_KEY for compatibility
+  const apiKey = process.env.OPENROUTER_API_KEY || process.env.OPENROUTE_API_KEY;
   
   if (!apiKey) {
     return res.status(500).json({
       status: false,
-      error: 'OPENROUTER_API_KEY not configured'
+      error: 'OPENROUTER_API_KEY or OPENROUTE_API_KEY not configured'
     });
   }
   
