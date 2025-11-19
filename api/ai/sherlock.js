@@ -2,7 +2,7 @@ const axios = require('axios');
 
 const meta = {
   name: 'Sherlock',
-  path: '/sherlock?uid=&prompt=',
+  path: '/sherlock?uid=&prompt=&imageUrl=',
   method: 'get',
   category: 'ai',
   author: 'OpenRouter'
